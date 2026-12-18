@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Myanmar 2D/3D &amp; Football Hub</title>
+  <title>Myanmar 2D/3D Pattern Hub &amp; Upcoming Football</title>
   <style>
     :root {
-      --bg: #080d1a;
-      --panel: #111b33;
-      --panel-2: #182646;
+      --bg: #070c18;
+      --panel: #101a30;
+      --panel-2: #172442;
       --text: #eef2ff;
       --muted: #9fb0d9;
       --gold: #f59e0b;
@@ -22,16 +22,12 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #152447 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #17274c 0%, var(--bg) 62%);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
-    .wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 24px 18px 64px;
-    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 22px 16px 64px; }
 
     header {
       display: flex;
@@ -39,10 +35,10 @@
       gap: 14px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    header h1 { margin: 0; font-size: 1.55rem; }
+    header h1 { margin: 0; font-size: 1.5rem; }
     header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
 
     .tabs {
@@ -65,18 +61,16 @@
       cursor: pointer;
     }
 
-    .tabs button.active {
-      background: var(--gold);
-      color: #171002;
-    }
+    .tabs button.active { background: var(--gold); color: #161002; }
 
     .panel { display: none; }
     .panel.active { display: block; }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 16px;
+      margin-bottom: 16px;
     }
 
     .card {
@@ -86,26 +80,8 @@
       padding: 18px;
     }
 
-    .card h2, .card h3 { margin: 0 0 10px; font-size: 1.12rem; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
-
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .kpi {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .kpi .label { font-size: 0.78rem; color: var(--muted); }
-    .kpi .val { font-size: 1.45rem; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .card h2, .card h3 { margin: 0 0 10px; font-size: 1.1rem; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
 
     .form-row {
       display: flex;
@@ -115,57 +91,91 @@
     }
 
     input, select, button.btn {
-      padding: 9px 12px;
+      padding: 9px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     button.btn { cursor: pointer; font-weight: 600; }
-    button.btn.primary { background: var(--cyan); color: #04121d; border: none; }
+    button.btn.cyan { background: var(--cyan); color: #04131f; border: none; }
     button.btn.green { background: var(--green); color: #052010; border: none; }
+    button.btn.gold { background: var(--gold); color: #1b1203; border: none; }
 
     table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     th, td {
-      padding: 9px 10px;
+      padding: 8px 9px;
       border-bottom: 1px solid var(--border);
       text-align: left;
+      vertical-align: middle;
     }
 
     th { color: var(--muted); font-weight: 600; }
 
-    .picks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
     }
 
-    .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+    .badge.gold { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .badge.green { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+
+    .bar-wrap { display: flex; align-items: center; gap: 8px; }
+    .bar-bg { flex: 1; height: 9px; border-radius: 999px; background: var(--panel-2); overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--cyan); }
+
+    .fixture-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .fixture-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
       font-weight: 700;
-      font-size: 0.9rem;
+    }
+
+    .prob-line {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.84rem;
+    }
+
+    .prob-box {
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
     }
 
     .disclaimer {
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 12px 14px;
       border-radius: 12px;
       background: rgba(245, 158, 11, 0.12);
       border-left: 4px solid var(--gold);
       color: #fde68a;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
   </style>
 </head>
@@ -173,147 +183,175 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>Myanmar 2D/3D &amp; Football Hub</h1>
-        <p>HTML5 archive, frequency tracker &amp; match notes (GitHub Pages ready)</p>
+        <h1>Myanmar 2D/3D Pattern Compare &amp; Football</h1>
+        <p>ညီကို · အပူး · နက္ခတ် · ရိုးရိုး · ပါဝါ (Last Month vs Last Week) + Upcoming Matches</p>
       </div>
       <nav class="tabs">
-        <button class="active" data-tab="t2d">2D မှတ်တမ်း</button>
-        <button data-tab="t3d">3D မှတ်တမ်း</button>
-        <button data-tab="tfb">ဘောလုံးပွဲ Tips</button>
+        <button class="active" data-tab="pat">2D/3D နှိုင်းယှဉ်ချက်</button>
+        <button data-tab="log">2D/3D Data ထည့်ရန်</button>
+        <button data-tab="fb">ဒီနေ့/လာမဲ့ ဘောလုံးပွဲ</button>
       </nav>
     </header>
 
-    <!-- 2D TAB -->
-    <section id="t2d" class="panel active">
+    <!-- TAB 1: PATTERN COMPARISON -->
+    <section id="pat" class="panel active">
       <div class="grid-2">
         <div class="card">
-          <h2>2D Latest &amp; Tracker</h2>
-          <div class="kpi-row">
-            <div class="kpi"><div class="label">9:30 AM</div><div class="val" id="d2-am">--</div></div>
-            <div class="kpi"><div class="label">12:01 PM</div><div class="val" id="d2-noon">--</div></div>
-            <div class="kpi"><div class="label">4:30 PM</div><div class="val" id="d2-pm">--</div></div>
-          </div>
-          <div class="form-row">
-            <input id="d2-date" type="date" />
-            <select id="d2-session">
-              <option value="9:30 AM">9:30 AM</option>
-              <option value="12:01 PM">12:01 PM</option>
-              <option value="4:30 PM">4:30 PM</option>
-            </select>
-            <input id="d2-num" type="text" maxlength="2" placeholder="00–99" style="width:90px;" />
-            <button class="btn primary" id="add-2d">ထည့်မယ်</button>
-          </div>
-
+          <h2>Pattern Comparison (ပြီးခဲ့တဲ့လ vs ပြီးခဲ့တဲ့အပတ်)</h2>
+          <p class="muted">Date reference: <strong id="refDateLabel">2026-12-18</strong> (Last 7 days vs Last 30 days)</p>
           <table>
-            <thead><tr><th>Date</th><th>Session</th><th>2D</th></tr></thead>
-            <tbody id="d2-tbody"></tbody>
+            <thead>
+              <tr>
+                <th>Pattern</th>
+                <th>ပြီးခဲ့တဲ့အပတ် (7d)</th>
+                <th>ပြီးခဲ့တဲ့လ (30d)</th>
+                <th>Trend Share</th>
+              </tr>
+            </thead>
+            <tbody id="patternTable"></tbody>
           </table>
         </div>
 
         <div class="card">
-          <h3>2D Quick Study Picks (Random/Sample)</h3>
-          <p class="muted">မှတ်တမ်းထဲက ဂဏန်းတွေကို ကြည့်ပြီး လေ့လာရန် sample set ထုတ်ပေးပါတယ်။</p>
+          <h2>Quick Pattern Checker &amp; Study Picks</h2>
+          <p class="muted">2D ဂဏန်း (00–99) ရိုက်ထည့်ပြီး ဘယ်အမျိုးအစားလဲ စစ်ကြည့်ပါ။</p>
           <div class="form-row">
-            <button class="btn green" id="gen-2d">Sample 2D ထုတ်မယ်</button>
-            <button class="btn" id="reset-2d">Default ပြန်ထည့်မယ်</button>
+            <input id="check2d" type="text" maxlength="2" placeholder="ဥပမာ 12, 55, 05, 07" style="width:160px;" />
+            <button class="btn cyan" id="btnCheck2d">စစ်မယ်</button>
+            <button class="btn gold" id="btnSuggest">Pattern Pick ထုတ်မယ်</button>
           </div>
-          <div class="picks" id="d2-picks"></div>
-          <div class="disclaimer">
-            <strong>သတိပြုရန်:</strong> 2D/3D ခန့်မှန်းချက်တွေက 100% မသေချာပါ။ ကိုယ်တိုင် ထိန်းချုပ်နိုင်တဲ့ ပမာဏထက် မကျော်ပါစေနဲ့။
-          </div>
+          <div id="checkResult" class="muted" style="margin-top:10px;"></div>
+          <div id="suggestList" class="form-row"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recent 2D/3D Logs with Auto Pattern Tag</h2>
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Type</th><th>Number</th><th>2D Pattern</th></tr>
+          </thead>
+          <tbody id="taggedLogs"></tbody>
+        </table>
+        <div class="disclaimer">
+          <strong>သတိပြုရန်:</strong> နက္ခတ်/ညီကို/ပါဝါ/အပူး ခွဲခြားမှုနဲ့ ဘောလုံးပွဲ ခန့်မှန်းချက်တွေက လေ့လာမှုအတွက်သာ ဖြစ်ပြီး 100% မသေချာပါ။
         </div>
       </div>
     </section>
 
-    <!-- 3D TAB -->
-    <section id="t3d" class="panel">
+    <!-- TAB 2: ADD DATA -->
+    <section id="log" class="panel">
       <div class="grid-2">
         <div class="card">
-          <h2>3D Result Log</h2>
+          <h2>Add 2D / 3D Result</h2>
           <div class="form-row">
-            <input id="d3-date" type="date" />
-            <input id="d3-num" type="text" maxlength="3" placeholder="000–999" style="width:105px;" />
-            <button class="btn primary" id="add-3d">ထည့်မယ်</button>
+            <input id="inDate" type="date" value="2026-12-18" />
+            <select id="inType">
+              <option value="2D">2D</option>
+              <option value="3D">3D</option>
+            </select>
+            <input id="inNum" type="text" maxlength="3" placeholder="00-99 or 000-999" style="width:130px;" />
+            <button class="btn green" id="btnAddLog">Save</button>
+            <button class="btn" id="btnResetDemo">Reset Sample</button>
           </div>
-          <table>
-            <thead><tr><th>Draw Date</th><th>3D</th></tr></thead>
-            <tbody id="d3-tbody"></tbody>
-          </table>
+          <p class="muted" style="margin-top:10px;">
+            Browser <code>localStorage</code> ထဲမှာ သိမ်းထားလို့ GitHub Pages မှာ ကိုယ့်ဘာသာ နေ့စဉ် ထည့်လို့ ရပါတယ်။
+          </p>
         </div>
 
         <div class="card">
-          <h3>3D Number Helper</h3>
-          <p class="muted">Digit ၃ လုံးကို ခွဲပြီး permutation (R) ကြည့်လို့ရပါတယ်။</p>
-          <div class="form-row">
-            <input id="d3-perm-input" type="text" maxlength="3" placeholder="ဥပမာ 472" style="width:120px;" />
-            <button class="btn green" id="gen-3d">Permutations ပြမယ်</button>
-          </div>
-          <div class="picks" id="d3-perms"></div>
+          <h2>3D Last-2-Digit Pattern View</h2>
+          <p class="muted">3D ဂဏန်းတွေရဲ့ နောက်ဆုံး ၂ လုံးကို ယူပြီး 2D pattern နဲ့ တွဲကြည့်နိုင်ပါတယ်။</p>
+          <div id="d3Summary"></div>
         </div>
       </div>
     </section>
 
-    <!-- FOOTBALL TAB -->
-    <section id="tfb" class="panel">
+    <!-- TAB 3: UPCOMING FOOTBALL -->
+    <section id="fb" class="panel">
       <div class="grid-2">
         <div class="card">
-          <h2>Football Pre-Match Notes</h2>
+          <h2>Add Today / Upcoming Match</h2>
           <div class="form-row">
-            <input id="fb-match" type="text" placeholder="ဥပမာ- Arsenal vs Liverpool" style="flex:1;min-width:180px;" />
-            <select id="fb-angle">
-              <option value="Home / DNB lean">Home / DNB lean</option>
-              <option value="BTTS / High tempo">BTTS / High tempo</option>
-              <option value="Under / Tight tactical">Under / Tight tactical</option>
-            </select>
-            <button class="btn primary" id="add-fb">မှတ်မယ်</button>
+            <input id="mDate" type="date" value="2026-12-18" />
+            <input id="mHome" type="text" placeholder="Home Team" style="width:140px;" />
+            <input id="mAway" type="text" placeholder="Away Team" style="width:140px;" />
           </div>
-          <table>
-            <thead><tr><th>Match</th><th>Focus Angle</th></tr></thead>
-            <tbody id="fb-tbody"></tbody>
-          </table>
+          <div class="form-row">
+            <input id="mHomeXg" type="number" step="0.1" min="0.2" max="4.5" value="1.8" placeholder="Home xG" style="width:105px;" />
+            <input id="mAwayXg" type="number" step="0.1" min="0.2" max="4.5" value="1.1" placeholder="Away xG" style="width:105px;" />
+            <select id="mFilter" style="margin-left:auto;">
+              <option value="all">All Matches</option>
+              <option value="today">Today (2026-12-18)</option>
+              <option value="upcoming">Upcoming (&gt; Today)</option>
+            </select>
+            <button class="btn green" id="btnAddMatch">ထည့်မယ်</button>
+          </div>
         </div>
 
         <div class="card">
-          <h3>Quick Match Checklist</h3>
-          <ul class="muted" style="padding-left:18px;margin:0;">
-            <li>Starting XI နဲ့ ဒဏ်ရာ/ပွဲပယ် အခြေအနေ စစ်ပါ။</li>
-            <li>Home/Away form နဲ့ midweek fixture ရှိမရှိ ကြည့်ပါ။</li>
-            <li>Odds movement က line-up မထွက်ခင်လား ထွက်ပြီးလား ခွဲခြားပါ။</li>
-          </ul>
+          <h2>How Estimation Works</h2>
+          <p class="muted">
+            Static HTML5 မှာ live bookmaker API မပါတဲ့အတွက် Home/Away xG ကို ထည့်ပြီး Poisson distribution နဲ့ Win / Draw / Loss % တွက်ပေးပါတယ်။
+          </p>
         </div>
+      </div>
+
+      <div class="card">
+        <h2>Today &amp; Upcoming Fixtures Forecast</h2>
+        <div id="fixtureList"></div>
       </div>
     </section>
   </div>
 
   <script>
-    const STORAGE_KEY = "mm_2d3d_fb_v1";
-    const defaultData = {
-      d2: [
-        { date: "2026-12-17", session: "9:30 AM", num: "42" },
-        { date: "2026-12-17", session: "12:01 PM", num: "78" },
-        { date: "2026-12-17", session: "4:30 PM", num: "19" }
+    const REF_DATE = new Date("2026-12-18T00:00:00");
+    const KEY = "mm_hub_v2";
+
+    const NAKHAT_PAIRS = new Set([
+      "07","70","18","81","24","42","35","53","69","96"
+    ]);
+
+    function classify2D(numStr) {
+      const s = String(numStr).padStart(2, "0").slice(-2);
+      const a = Number(s[0]);
+      const b = Number(s[1]);
+      if (a === b) return "အပူး";
+      if (Math.abs(a - b) === 1 || (a === 0 && b === 9) || (a === 9 && b === 0)) return "ညီကို";
+      if (Math.abs(a - b) === 5) return "ပါဝါ";
+      if (NAKHAT_PAIRS.has(s)) return "နက္ခတ်";
+      return "ရိုးရိုး";
+    }
+
+    const demoState = {
+      logs: [
+        { date: "2026-12-17", type: "2D", num: "12" },
+        { date: "2026-12-16", type: "2D", num: "55" },
+        { date: "2026-12-15", type: "2D", num: "05" },
+        { date: "2026-12-13", type: "2D", num: "07" },
+        { date: "2026-12-10", type: "2D", num: "83" },
+        { date: "2026-12-04", type: "2D", num: "22" },
+        { date: "2026-11-28", type: "2D", num: "61" },
+        { date: "2026-11-24", type: "2D", num: "18" },
+        { date: "2026-12-16", type: "3D", num: "512" }
       ],
-      d3: [
-        { date: "2026-12-16", num: "504" },
-        { date: "2026-12-01", num: "812" }
-      ],
-      fb: [
-        { match: "Man City vs Newcastle", angle: "BTTS / High tempo" },
-        { match: "Real Madrid vs Sevilla", angle: "Home / DNB lean" }
+      matches: [
+        { date: "2026-12-18", home: "Arsenal", away: "Wolves", hXg: 2.1, aXg: 0.8 },
+        { date: "2026-12-18", home: "Real Betis", away: "Sevilla", hXg: 1.3, aXg: 1.2 },
+        { date: "2026-12-19", home: "Man City", away: "Aston Villa", hXg: 2.0, aXg: 1.2 },
+        { date: "2026-12-20", home: "Inter", away: "AC Milan", hXg: 1.5, aXg: 1.4 }
       ]
     };
 
     function loadState() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultData);
+        return JSON.parse(localStorage.getItem(KEY)) || structuredClone(demoState);
       } catch {
-        return structuredClone(defaultData);
+        return structuredClone(demoState);
       }
     }
     let state = loadState();
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+    function saveState() { localStorage.setItem(KEY, JSON.stringify(state)); }
 
     // Tabs
     document.querySelectorAll(".tabs button").forEach((btn) => {
@@ -325,84 +363,143 @@
       });
     });
 
-    function renderAll() {
-      // KPIs
-      const latestSession = (s) => (state.d2.find((x) => x.session === s)?.num ?? "--");
-      document.getElementById("d2-am").textContent = latestSession("9:30 AM");
-      document.getElementById("d2-noon").textContent = latestSession("12:01 PM");
-      document.getElementById("d2-pm").textContent = latestSession("4:30 PM");
-
-      document.getElementById("d2-tbody").innerHTML = state.d2.map((r) =>
-        `<tr><td>${r.date}</td><td>${r.session}</td><td><strong>${r.num}</strong></td></tr>`
-      ).join("");
-
-      document.getElementById("d3-tbody").innerHTML = state.d3.map((r) =>
-        `<tr><td>${r.date}</td><td><strong>${r.num}</strong></td></tr>`
-      ).join("");
-
-      document.getElementById("fb-tbody").innerHTML = state.fb.map((r) =>
-        `<tr><td>${r.match}</td><td>${r.angle}</td></tr>`
-      ).join("");
+    function daysDiff(dateStr) {
+      const d = new Date(dateStr + "T00:00:00");
+      return (REF_DATE - d) / (1000 * 60 * 60 * 24);
     }
 
-    document.getElementById("add-2d").addEventListener("click", () => {
-      const date = document.getElementById("d2-date").value || new Date().toISOString().slice(0, 10);
-      const session = document.getElementById("d2-session").value;
-      const num = document.getElementById("d2-num").value.trim().padStart(2, "0");
-      if (!/^\d{2}$/.test(num)) return alert("2D ဂဏန်း ၂ လုံး (00-99) ထည့်ပါ။");
-      state.d2.unshift({ date, session, num });
-      saveState();
-      renderAll();
-      document.getElementById("d2-num").value = "";
-    });
+    function renderPatterns() {
+      const cats = ["ညီကို", "အပူး", "နက္ခတ်", "ရိုးရိုး", "ပါဝါ"];
+      const weekCounts = Object.fromEntries(cats.map((c) => [c, 0]));
+      const monthCounts = Object.fromEntries(cats.map((c) => [c, 0]));
 
-    document.getElementById("gen-2d").addEventListener("click", () => {
-      const picks = Array.from({ length: 6 }, () => String(Math.floor(Math.random() * 100)).padStart(2, "0"));
-      document.getElementById("d2-picks").innerHTML = picks.map((p) => `<span class="pill">${p}</span>`).join("");
-    });
+      state.logs.forEach((item) => {
+        const diff = daysDiff(item.date);
+        const key2d = item.type === "3D" ? item.num.slice(-2) : item.num;
+        const pat = classify2D(key2d);
+        if (diff >= 0 && diff <= 30) monthCounts[pat]++;
+        if (diff >= 0 && diff <= 7) weekCounts[pat]++;
+      });
 
-    document.getElementById("reset-2d").addEventListener("click", () => {
-      state = structuredClone(defaultData);
-      saveState();
-      renderAll();
-    });
+      const total30 = Object.values(monthCounts).reduce((a, b) => a + b, 0) || 1;
+      document.getElementById("patternTable").innerHTML = cats.map((c) => {
+        const pct = ((monthCounts[c] / total30) * 100).toFixed(0);
+        return `
+          <tr>
+            <td><span class="badge gold">${c}</span></td>
+            <td><strong>${weekCounts[c]}</strong></td>
+            <td><strong>${monthCounts[c]}</strong></td>
+            <td>
+              <div class="bar-wrap">
+                <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+                <span>${pct}%</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
 
-    document.getElementById("add-3d").addEventListener("click", () => {
-      const date = document.getElementById("d3-date").value || new Date().toISOString().slice(0, 10);
-      const num = document.getElementById("d3-num").value.trim().padStart(3, "0");
-      if (!/^\d{3}$/.test(num)) return alert("3D ဂဏန်း ၃ လုံး (000-999) ထည့်ပါ။");
-      state.d3.unshift({ date, num });
-      saveState();
-      renderAll();
-      document.getElementById("d3-num").value = "";
-    });
+      document.getElementById("taggedLogs").innerHTML = state.logs.map((l) => {
+        const pat = classify2D(l.type === "3D" ? l.num.slice(-2) : l.num);
+        return `<tr><td>${l.date}</td><td><span class="badge">${l.type}</span></td><td><strong>${l.num}</strong></td><td><span class="badge green">${pat}</span></td></tr>`;
+      }).join("");
 
-    document.getElementById("gen-3d").addEventListener("click", () => {
-      const raw = document.getElementById("d3-perm-input").value.trim();
-      if (!/^\d{3}$/.test(raw)) return alert("ဂဏန်း ၃ လုံး ထည့်ပါ။");
-      const chars = raw.split("");
-      const set = new Set();
-      for (let i = 0; i < 3; i++) {
-        for (let j = 0; j < 3; j++) {
-          for (let k = 0; k < 3; k++) {
-            if (i !== j && j !== k && i !== k) set.add(chars[i] + chars[j] + chars[k]);
-          }
+      const d3s = state.logs.filter((l) => l.type === "3D");
+      document.getElementById("d3Summary").innerHTML = d3s.length
+        ? d3s.map((x) => `<div class="muted">${x.date}: <strong>${x.num}</strong> → last 2D: <strong>${x.num.slice(-2)}</strong> (${classify2D(x.num.slice(-2))})</div>`).join("")
+        : `<p class="muted">3D မှတ်တမ်း မရှိသေးပါ။</p>`;
+    }
+
+    function fact(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }
+    function pois(k, lam) { return (Math.pow(lam, k) * Math.exp(-lam)) / fact(k); }
+
+    function estimateMatch(hXg, aXg) {
+      let hw = 0, d = 0, aw = 0;
+      for (let h = 0; h <= 6; h++) {
+        for (let a = 0; a <= 6; a++) {
+          const p = pois(h, hXg) * pois(a, aXg);
+          if (h > a) hw += p; else if (h === a) d += p; else aw += p;
         }
       }
-      document.getElementById("d3-perms").innerHTML = [...set].map((p) => `<span class="pill">${p}</span>`).join("");
+      const s = hw + d + aw || 1;
+      return { hw: (hw / s) * 100, d: (d / s) * 100, aw: (aw / s) * 100 };
+    }
+
+    function renderMatches() {
+      const filter = document.getElementById("mFilter").value;
+      const list = state.matches.filter((m) => {
+        if (filter === "today") return m.date === "2026-12-18";
+        if (filter === "upcoming") return m.date > "2026-12-18";
+        return true;
+      });
+
+      document.getElementById("fixtureList").innerHTML = list.map((m) => {
+        const est = estimateMatch(Number(m.hXg), Number(m.aXg));
+        const lean = est.hw > est.aw + 12 ? `${m.home} lean` : est.aw > est.hw + 12 ? `${m.away} lean` : "Tight / Balanced";
+        return `
+          <div class="fixture-card">
+            <div class="fixture-top">
+              <span>${m.date} · ${m.home} vs ${m.away}</span>
+              <span class="badge green">${lean}</span>
+            </div>
+            <div class="prob-line">
+              <div class="prob-box">${m.home}: <strong>${est.hw.toFixed(1)}%</strong></div>
+              <div class="prob-box">Draw: <strong>${est.d.toFixed(1)}%</strong></div>
+              <div class="prob-box">${m.away}: <strong>${est.aw.toFixed(1)}%</strong></div>
+            </div>
+          </div>
+        `;
+      }).join("") || `<p class="muted">ရွေးထားတဲ့ filter အတွက် ပွဲမရှိပါ။</p>`;
+    }
+
+    document.getElementById("btnCheck2d").addEventListener("click", () => {
+      const raw = document.getElementById("check2d").value.trim();
+      if (!/^\d{1,2}$/.test(raw)) return;
+      const s = raw.padStart(2, "0");
+      document.getElementById("checkResult").innerHTML = `<strong>${s}</strong> → <span class="badge gold">${classify2D(s)}</span>`;
     });
 
-    document.getElementById("add-fb").addEventListener("click", () => {
-      const match = document.getElementById("fb-match").value.trim();
-      const angle = document.getElementById("fb-angle").value;
-      if (!match) return;
-      state.fb.unshift({ match, angle });
+    document.getElementById("btnSuggest").addEventListener("click", () => {
+      const samples = ["12", "55", "05", "07", "39", "88"];
+      document.getElementById("suggestList").innerHTML = samples.map((s) =>
+        `<span class="badge">${s} (${classify2D(s)})</span>`
+      ).join("");
+    });
+
+    document.getElementById("btnAddLog").addEventListener("click", () => {
+      const date = document.getElementById("inDate").value || "2026-12-18";
+      const type = document.getElementById("inType").value;
+      const raw = document.getElementById("inNum").value.trim();
+      const len = type === "3D" ? 3 : 2;
+      if (!new RegExp(`^\\d{1,${len}}$`).test(raw)) return alert(`${type} ဂဏန်း မှန်အောင် ထည့်ပါ။`);
+      state.logs.unshift({ date, type, num: raw.padStart(len, "0") });
       saveState();
-      renderAll();
-      document.getElementById("fb-match").value = "";
+      renderPatterns();
+      document.getElementById("inNum").value = "";
     });
 
-    renderAll();
+    document.getElementById("btnResetDemo").addEventListener("click", () => {
+      state = structuredClone(demoState);
+      saveState();
+      renderPatterns();
+      renderMatches();
+    });
+
+    document.getElementById("btnAddMatch").addEventListener("click", () => {
+      const date = document.getElementById("mDate").value || "2026-12-18";
+      const home = document.getElementById("mHome").value.trim() || "Home FC";
+      const away = document.getElementById("mAway").value.trim() || "Away FC";
+      const hXg = Number(document.getElementById("mHomeXg").value) || 1.4;
+      const aXg = Number(document.getElementById("mAwayXg").value) || 1.2;
+      state.matches.unshift({ date, home, away, hXg, aXg });
+      saveState();
+      renderMatches();
+    });
+
+    document.getElementById("mFilter").addEventListener("change", renderMatches);
+
+    renderPatterns();
+    renderMatches();
   </script>
 </body>
 </html>

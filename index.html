@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2D/3D Lab &amp; Football Insights — HTML5</title>
+  <title>Myanmar 2D/3D &amp; Football Hub</title>
   <style>
     :root {
-      --bg: #070b16;
-      --surface: #0f172a;
-      --surface-2: #16213e;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
+      --bg: #080d1a;
+      --panel: #111b33;
+      --panel-2: #182646;
+      --text: #eef2ff;
+      --muted: #9fb0d9;
+      --gold: #f59e0b;
+      --cyan: #38bdf8;
+      --green: #22c55e;
       --border: rgba(148, 163, 184, 0.18);
     }
 
@@ -22,13 +22,13 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #101b38 0%, var(--bg) 58%);
+      background: radial-gradient(circle at top, #152447 0%, var(--bg) 60%);
       color: var(--text);
       line-height: 1.6;
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 24px 18px 64px;
     }
@@ -36,26 +36,26 @@
     header {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     header h1 { margin: 0; font-size: 1.55rem; }
-    header p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
 
-    .nav {
+    .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      background: var(--surface);
+      background: var(--panel);
       padding: 6px;
       border-radius: 12px;
       border: 1px solid var(--border);
     }
 
-    .nav button {
+    .tabs button {
       border: none;
       background: transparent;
       color: var(--muted);
@@ -65,163 +65,105 @@
       cursor: pointer;
     }
 
-    .nav button.active {
-      background: var(--accent);
-      color: #061220;
+    .tabs button.active {
+      background: var(--gold);
+      color: #171002;
     }
 
-    .view { display: none; }
-    .view.active { display: block; }
+    .panel { display: none; }
+    .panel.active { display: block; }
 
-    .layout {
+    .grid-2 {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 18px;
-    }
-
-    @media (max-width: 880px) {
-      .layout { grid-template-columns: 1fr; }
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
     }
 
     .card {
-      background: var(--surface);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
     }
 
-    .card h2, .card h3 { margin: 0 0 10px; font-size: 1.1rem; }
+    .card h2, .card h3 { margin: 0 0 10px; font-size: 1.12rem; }
     .muted { color: var(--muted); font-size: 0.9rem; }
 
-    canvas {
-      width: 100%;
-      height: 340px;
-      display: block;
-      background: #050913;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .controls {
+    .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
     }
 
-    label {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    input[type="range"], input[type="number"], input[type="text"], select {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 9px;
+    .kpi {
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
     }
 
-    .row-actions {
+    .kpi .label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .val { font-size: 1.45rem; font-weight: 800; color: var(--gold); margin-top: 2px; }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    input, select, button.btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    button.btn { cursor: pointer; font-weight: 600; }
+    button.btn.primary { background: var(--cyan); color: #04121d; border: none; }
+    button.btn.green { background: var(--green); color: #052010; border: none; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th { color: var(--muted); font-weight: 600; }
+
+    .picks {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 12px;
     }
 
-    button.btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 9px 13px;
-      border-radius: 9px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button.btn.primary {
-      background: var(--accent-2);
-      color: #062111;
-      border: none;
-    }
-
-    /* CSS 3D Scene */
-    .stage-3d {
-      height: 340px;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle, #18284e 0%, #050913 75%);
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      perspective: 900px;
-      overflow: hidden;
-      cursor: grab;
-      user-select: none;
-    }
-
-    .stage-3d:active { cursor: grabbing; }
-
-    .cube {
-      width: 140px;
-      height: 140px;
-      position: relative;
-      transform-style: preserve-3d;
-      transform: rotateX(-24deg) rotateY(34deg);
-    }
-
-    .face {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(56, 189, 248, 0.22);
-      backdrop-filter: blur(2px);
-    }
-
-    .cube.wire .face {
-      background: rgba(15, 23, 42, 0.15);
-      border: 2px dashed var(--accent);
-    }
-
-    .front  { transform: translateZ(70px); }
-    .back   { transform: rotateY(180deg) translateZ(70px); }
-    .right  { transform: rotateY(90deg) translateZ(70px); }
-    .left   { transform: rotateY(-90deg) translateZ(70px); }
-    .top    { transform: rotateX(90deg) translateZ(70px); }
-    .bottom { transform: rotateX(-90deg) translateZ(70px); }
-
-    /* Football Bars */
-    .bars { display: grid; gap: 10px; margin-top: 14px; }
-    .bar-row { display: grid; grid-template-columns: 92px 1fr 56px; gap: 10px; align-items: center; font-size: 0.9rem; }
-    .track { height: 12px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-    .fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
-
-    .tips-list { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
-    .tips-list li { margin-bottom: 6px; }
-
-    .checklist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
-    .checklist li {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      background: var(--surface-2);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .disclaimer {
-      margin-top: 14px;
+      margin-top: 16px;
       padding: 12px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: rgba(245, 158, 11, 0.12);
-      border-left: 4px solid var(--warn);
+      border-left: 4px solid var(--gold);
       color: #fde68a;
       font-size: 0.88rem;
     }
@@ -231,118 +173,112 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>2D / 3D &amp; Football Lab</h1>
-        <p>Single-file HTML5 showcase for GitHub Pages</p>
+        <h1>Myanmar 2D/3D &amp; Football Hub</h1>
+        <p>HTML5 archive, frequency tracker &amp; match notes (GitHub Pages ready)</p>
       </div>
-      <nav class="nav">
-        <button class="active" data-view="v2d">2D Canvas</button>
-        <button data-view="v3d">3D Cube</button>
-        <button data-view="vfb">Football Model</button>
+      <nav class="tabs">
+        <button class="active" data-tab="t2d">2D မှတ်တမ်း</button>
+        <button data-tab="t3d">3D မှတ်တမ်း</button>
+        <button data-tab="tfb">ဘောလုံးပွဲ Tips</button>
       </nav>
     </header>
 
-    <!-- 2D VIEW -->
-    <section id="v2d" class="view active">
-      <div class="layout">
+    <!-- 2D TAB -->
+    <section id="t2d" class="panel active">
+      <div class="grid-2">
         <div class="card">
-          <h2>2D Physics &amp; DPR Canvas Demo</h2>
-          <canvas id="canvas2d"></canvas>
-          <div class="controls">
-            <label>Gravity <input id="gravity" type="range" min="0.1" max="1.2" step="0.05" value="0.45" /></label>
-            <label>Bounce (Restitution) <input id="bounce" type="range" min="0.4" max="0.98" step="0.02" value="0.82" /></label>
-            <label>Ball Count <input id="ballCount" type="range" min="1" max="12" step="1" value="5" /></label>
+          <h2>2D Latest &amp; Tracker</h2>
+          <div class="kpi-row">
+            <div class="kpi"><div class="label">9:30 AM</div><div class="val" id="d2-am">--</div></div>
+            <div class="kpi"><div class="label">12:01 PM</div><div class="val" id="d2-noon">--</div></div>
+            <div class="kpi"><div class="label">4:30 PM</div><div class="val" id="d2-pm">--</div></div>
           </div>
-          <div class="row-actions">
-            <button class="btn primary" id="toggleTrail">Trail: ON</button>
-            <button class="btn" id="reset2d">Reset Balls</button>
-          </div>
-        </div>
-        <div class="card">
-          <h3>2D Tips (Canvas &amp; Art)</h3>
-          <ul class="tips-list">
-            <li><strong>HiDPI / Retina:</strong> <code>devicePixelRatio</code> နဲ့ canvas size ကို ညှိမှ line/text တွေ မဝါးပါ။</li>
-            <li><strong>Delta / Frame Budget:</strong> <code>requestAnimationFrame</code> ထဲမှာ heavy object allocation ကို ရှောင်ပါ။</li>
-            <li><strong>Silhouette First:</strong> 2D sprite/UI ကို solid fill နဲ့ ကြည့်ပြီး ပုံသဏ္ဍာန် ရှင်းမရှင်း စစ်ပါ။</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3D VIEW -->
-    <section id="v3d" class="view">
-      <div class="layout">
-        <div class="card">
-          <h2>Interactive CSS 3D Cube</h2>
-          <div class="stage-3d" id="stage3d">
-            <div class="cube" id="cube3d">
-              <div class="face front">FRONT</div>
-              <div class="face back">BACK</div>
-              <div class="face right">RIGHT</div>
-              <div class="face left">LEFT</div>
-              <div class="face top">TOP</div>
-              <div class="face bottom">BOTTOM</div>
-            </div>
-          </div>
-          <div class="controls">
-            <label>Perspective (px) <input id="persp" type="range" min="400" max="1600" step="50" value="900" /></label>
-            <label>Auto Rotate <input id="autoRot" type="range" min="0" max="2.5" step="0.1" value="0.6" /></label>
-          </div>
-          <div class="row-actions">
-            <button class="btn primary" id="toggleWire">Wireframe Mode</button>
-            <button class="btn" id="reset3d">Reset Angle</button>
-          </div>
-        </div>
-        <div class="card">
-          <h3>3D Tips (Modeling &amp; Web)</h3>
-          <ul class="tips-list">
-            <li><strong>Scale &amp; Pivot:</strong> Export မလုပ်ခင် transform/scale freeze လုပ်ပြီး pivot point မှန်မမှန် စစ်ပါ။</li>
-            <li><strong>Lighting Contrast:</strong> Key light ကို ရှင်းအောင်ထားပြီး fill light ကို နှိမ့်ထားမှ depth ပိုထွက်ပါတယ်။</li>
-            <li><strong>Performance:</strong> Web မှာ polycount နဲ့ texture resolution ကို target device နဲ့ ကိုက်အောင် ထိန်းပါ။</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOOTBALL VIEW -->
-    <section id="vfb" class="view">
-      <div class="layout">
-        <div class="card">
-          <h2>Pre-Match Estimator (Poisson-style)</h2>
-          <div class="controls">
-            <label>Home Team <input id="homeName" type="text" value="Home FC" /></label>
-            <label>Away Team <input id="awayName" type="text" value="Away United" /></label>
-            <label>Home Attack xG <input id="homeXg" type="number" step="0.1" min="0.2" max="4.5" value="1.7" /></label>
-            <label>Away Attack xG <input id="awayXg" type="number" step="0.1" min="0.2" max="4.5" value="1.2" /></label>
-            <label>Fixture Fatigue
-              <select id="fatigue">
-                <option value="0">Normal (Rested)</option>
-                <option value="0.12">Home congested (-12%)</option>
-                <option value="-0.12">Away congested (-12%)</option>
-              </select>
-            </label>
-          </div>
-          <div class="row-actions">
-            <button class="btn primary" id="calcMatch">Calculate Estimate</button>
+          <div class="form-row">
+            <input id="d2-date" type="date" />
+            <select id="d2-session">
+              <option value="9:30 AM">9:30 AM</option>
+              <option value="12:01 PM">12:01 PM</option>
+              <option value="4:30 PM">4:30 PM</option>
+            </select>
+            <input id="d2-num" type="text" maxlength="2" placeholder="00–99" style="width:90px;" />
+            <button class="btn primary" id="add-2d">ထည့်မယ်</button>
           </div>
 
-          <div class="bars" id="probBars"></div>
+          <table>
+            <thead><tr><th>Date</th><th>Session</th><th>2D</th></tr></thead>
+            <tbody id="d2-tbody"></tbody>
+          </table>
+        </div>
 
+        <div class="card">
+          <h3>2D Quick Study Picks (Random/Sample)</h3>
+          <p class="muted">မှတ်တမ်းထဲက ဂဏန်းတွေကို ကြည့်ပြီး လေ့လာရန် sample set ထုတ်ပေးပါတယ်။</p>
+          <div class="form-row">
+            <button class="btn green" id="gen-2d">Sample 2D ထုတ်မယ်</button>
+            <button class="btn" id="reset-2d">Default ပြန်ထည့်မယ်</button>
+          </div>
+          <div class="picks" id="d2-picks"></div>
           <div class="disclaimer">
-            <strong>Disclaimer:</strong> ဒီ model က လေ့လာမှုနဲ့ ခန့်မှန်းချက် နှိုင်းယှဉ်ရန်သာ ဖြစ်သည်။ Live odds၊ injuries၊ tactics နဲ့ 100% မကိုက်ညီနိုင်ပါ။
+            <strong>သတိပြုရန်:</strong> 2D/3D ခန့်မှန်းချက်တွေက 100% မသေချာပါ။ ကိုယ်တိုင် ထိန်းချုပ်နိုင်တဲ့ ပမာဏထက် မကျော်ပါစေနဲ့။
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D TAB -->
+    <section id="t3d" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>3D Result Log</h2>
+          <div class="form-row">
+            <input id="d3-date" type="date" />
+            <input id="d3-num" type="text" maxlength="3" placeholder="000–999" style="width:105px;" />
+            <button class="btn primary" id="add-3d">ထည့်မယ်</button>
+          </div>
+          <table>
+            <thead><tr><th>Draw Date</th><th>3D</th></tr></thead>
+            <tbody id="d3-tbody"></tbody>
+          </table>
         </div>
 
         <div class="card">
-          <h3>Football Tips &amp; Checklist</h3>
-          <ul class="checklist" id="checklist">
-            <li><input type="checkbox" data-key="xi" /> Starting XI &amp; injury news verified</li>
-            <li><input type="checkbox" data-key="homeaway" /> Home/Away xG split checked</li>
-            <li><input type="checkbox" data-key="setpiece" /> Set-piece / press matchup reviewed</li>
-            <li><input type="checkbox" data-key="bankroll" /> Personal risk cap respected</li>
-          </ul>
-          <ul class="tips-list" style="margin-top:14px;">
-            <li><strong>Sample size:</strong> 3–4 ပွဲ streak ထက် season-long shot quality ကို ပိုယုံပါ။</li>
-            <li><strong>Red cards / early goals:</strong> Game state ပြောင်းရင် pre-match model ချက်ချင်း invalidate ဖြစ်နိုင်ပါတယ်။</li>
+          <h3>3D Number Helper</h3>
+          <p class="muted">Digit ၃ လုံးကို ခွဲပြီး permutation (R) ကြည့်လို့ရပါတယ်။</p>
+          <div class="form-row">
+            <input id="d3-perm-input" type="text" maxlength="3" placeholder="ဥပမာ 472" style="width:120px;" />
+            <button class="btn green" id="gen-3d">Permutations ပြမယ်</button>
+          </div>
+          <div class="picks" id="d3-perms"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTBALL TAB -->
+    <section id="tfb" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Football Pre-Match Notes</h2>
+          <div class="form-row">
+            <input id="fb-match" type="text" placeholder="ဥပမာ- Arsenal vs Liverpool" style="flex:1;min-width:180px;" />
+            <select id="fb-angle">
+              <option value="Home / DNB lean">Home / DNB lean</option>
+              <option value="BTTS / High tempo">BTTS / High tempo</option>
+              <option value="Under / Tight tactical">Under / Tight tactical</option>
+            </select>
+            <button class="btn primary" id="add-fb">မှတ်မယ်</button>
+          </div>
+          <table>
+            <thead><tr><th>Match</th><th>Focus Angle</th></tr></thead>
+            <tbody id="fb-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Quick Match Checklist</h3>
+          <ul class="muted" style="padding-left:18px;margin:0;">
+            <li>Starting XI နဲ့ ဒဏ်ရာ/ပွဲပယ် အခြေအနေ စစ်ပါ။</li>
+            <li>Home/Away form နဲ့ midweek fixture ရှိမရှိ ကြည့်ပါ။</li>
+            <li>Odds movement က line-up မထွက်ခင်လား ထွက်ပြီးလား ခွဲခြားပါ။</li>
           </ul>
         </div>
       </div>
@@ -350,172 +286,123 @@
   </div>
 
   <script>
-    // Navigation tabs
-    document.querySelectorAll(".nav button").forEach((btn) => {
+    const STORAGE_KEY = "mm_2d3d_fb_v1";
+    const defaultData = {
+      d2: [
+        { date: "2026-12-17", session: "9:30 AM", num: "42" },
+        { date: "2026-12-17", session: "12:01 PM", num: "78" },
+        { date: "2026-12-17", session: "4:30 PM", num: "19" }
+      ],
+      d3: [
+        { date: "2026-12-16", num: "504" },
+        { date: "2026-12-01", num: "812" }
+      ],
+      fb: [
+        { match: "Man City vs Newcastle", angle: "BTTS / High tempo" },
+        { match: "Real Madrid vs Sevilla", angle: "Home / DNB lean" }
+      ]
+    };
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultData);
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Tabs
+    document.querySelectorAll(".tabs button").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        document.querySelectorAll(".tabs button").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
-        document.getElementById(btn.dataset.view).classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
       });
     });
 
-    // --- 2D CANVAS ---
-    const canvas = document.getElementById("canvas2d");
-    const ctx = canvas.getContext("2d");
-    let trail = true;
-    let balls = [];
-    let cssW = 600, cssH = 340;
+    function renderAll() {
+      // KPIs
+      const latestSession = (s) => (state.d2.find((x) => x.session === s)?.num ?? "--");
+      document.getElementById("d2-am").textContent = latestSession("9:30 AM");
+      document.getElementById("d2-noon").textContent = latestSession("12:01 PM");
+      document.getElementById("d2-pm").textContent = latestSession("4:30 PM");
 
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cssW = Math.max(260, rect.width);
-      cssH = rect.height || 340;
-      canvas.width = Math.round(cssW * dpr);
-      canvas.height = Math.round(cssH * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      document.getElementById("d2-tbody").innerHTML = state.d2.map((r) =>
+        `<tr><td>${r.date}</td><td>${r.session}</td><td><strong>${r.num}</strong></td></tr>`
+      ).join("");
+
+      document.getElementById("d3-tbody").innerHTML = state.d3.map((r) =>
+        `<tr><td>${r.date}</td><td><strong>${r.num}</strong></td></tr>`
+      ).join("");
+
+      document.getElementById("fb-tbody").innerHTML = state.fb.map((r) =>
+        `<tr><td>${r.match}</td><td>${r.angle}</td></tr>`
+      ).join("");
     }
 
-    function createBalls() {
-      const count = Number(document.getElementById("ballCount").value);
-      balls = Array.from({ length: count }, (_, i) => ({
-        x: 50 + ((i * 73) % Math.max(120, cssW - 100)),
-        y: 40 + (i * 19) % 120,
-        vx: (i % 2 === 0 ? 1 : -1) * (2.2 + (i % 3)),
-        vy: 1.5,
-        r: 10 + (i % 3) * 4,
-        hue: (i * 47) % 360
-      }));
-    }
-
-    resizeCanvas();
-    createBalls();
-    window.addEventListener("resize", () => { resizeCanvas(); });
-
-    document.getElementById("ballCount").addEventListener("input", createBalls);
-    document.getElementById("reset2d").addEventListener("click", createBalls);
-    document.getElementById("toggleTrail").addEventListener("click", (e) => {
-      trail = !trail;
-      e.target.textContent = `Trail: ${trail ? "ON" : "OFF"}`;
+    document.getElementById("add-2d").addEventListener("click", () => {
+      const date = document.getElementById("d2-date").value || new Date().toISOString().slice(0, 10);
+      const session = document.getElementById("d2-session").value;
+      const num = document.getElementById("d2-num").value.trim().padStart(2, "0");
+      if (!/^\d{2}$/.test(num)) return alert("2D ဂဏန်း ၂ လုံး (00-99) ထည့်ပါ။");
+      state.d2.unshift({ date, session, num });
+      saveState();
+      renderAll();
+      document.getElementById("d2-num").value = "";
     });
 
-    function step2d() {
-      const g = Number(document.getElementById("gravity").value);
-      const bounce = Number(document.getElementById("bounce").value);
-
-      if (trail) {
-        ctx.fillStyle = "rgba(5, 9, 19, 0.22)";
-        ctx.fillRect(0, 0, cssW, cssH);
-      } else {
-        ctx.clearRect(0, 0, cssW, cssH);
-      }
-
-      for (const b of balls) {
-        b.vy += g;
-        b.x += b.vx;
-        b.y += b.vy;
-
-        if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx) * bounce; }
-        if (b.x + b.r > cssW) { b.x = cssW - b.r; b.vx = -Math.abs(b.vx) * bounce; }
-        if (b.y + b.r > cssH) { b.y = cssH - b.r; b.vy = -Math.abs(b.vy) * bounce; }
-        if (b.y - b.r < 0) { b.y = b.r; b.vy = Math.abs(b.vy) * bounce; }
-
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsl(${b.hue}, 85%, 60%)`;
-        ctx.fill();
-      }
-      requestAnimationFrame(step2d);
-    }
-    requestAnimationFrame(step2d);
-
-    // --- 3D CUBE ---
-    const stage3d = document.getElementById("stage3d");
-    const cube3d = document.getElementById("cube3d");
-    let rotX = -24, rotY = 34, dragging = false, lastX = 0, lastY = 0;
-
-    stage3d.addEventListener("pointerdown", (e) => {
-      dragging = true; lastX = e.clientX; lastY = e.clientY;
-    });
-    window.addEventListener("pointerup", () => { dragging = false; });
-    window.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      rotY += (e.clientX - lastX) * 0.6;
-      rotX -= (e.clientY - lastY) * 0.6;
-      lastX = e.clientX; lastY = e.clientY;
+    document.getElementById("gen-2d").addEventListener("click", () => {
+      const picks = Array.from({ length: 6 }, () => String(Math.floor(Math.random() * 100)).padStart(2, "0"));
+      document.getElementById("d2-picks").innerHTML = picks.map((p) => `<span class="pill">${p}</span>`).join("");
     });
 
-    document.getElementById("persp").addEventListener("input", (e) => {
-      stage3d.style.perspective = `${e.target.value}px`;
-    });
-    document.getElementById("toggleWire").addEventListener("click", () => {
-      cube3d.classList.toggle("wire");
-    });
-    document.getElementById("reset3d").addEventListener("click", () => {
-      rotX = -24; rotY = 34;
+    document.getElementById("reset-2d").addEventListener("click", () => {
+      state = structuredClone(defaultData);
+      saveState();
+      renderAll();
     });
 
-    function step3d() {
-      const auto = Number(document.getElementById("autoRot").value);
-      if (!dragging) rotY += auto;
-      cube3d.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-      requestAnimationFrame(step3d);
-    }
-    requestAnimationFrame(step3d);
+    document.getElementById("add-3d").addEventListener("click", () => {
+      const date = document.getElementById("d3-date").value || new Date().toISOString().slice(0, 10);
+      const num = document.getElementById("d3-num").value.trim().padStart(3, "0");
+      if (!/^\d{3}$/.test(num)) return alert("3D ဂဏန်း ၃ လုံး (000-999) ထည့်ပါ။");
+      state.d3.unshift({ date, num });
+      saveState();
+      renderAll();
+      document.getElementById("d3-num").value = "";
+    });
 
-    // --- FOOTBALL POISSON MODEL ---
-    function factorial(n) {
-      let r = 1;
-      for (let i = 2; i <= n; i++) r *= i;
-      return r;
-    }
-    function poisson(k, lambda) {
-      return (Math.pow(lambda, k) * Math.exp(-lambda)) / factorial(k);
-    }
-
-    function calcMatch() {
-      const homeName = document.getElementById("homeName").value.trim() || "Home FC";
-      const awayName = document.getElementById("awayName").value.trim() || "Away United";
-      const fatigue = Number(document.getElementById("fatigue").value);
-
-      const lamH = Math.max(0.15, Number(document.getElementById("homeXg").value) * (1 - Math.max(0, fatigue)));
-      const lamA = Math.max(0.15, Number(document.getElementById("awayXg").value) * (1 - Math.max(0, -fatigue)));
-
-      let homeWin = 0, draw = 0, awayWin = 0;
-      for (let h = 0; h <= 6; h++) {
-        for (let a = 0; a <= 6; a++) {
-          const p = poisson(h, lamH) * poisson(a, lamA);
-          if (h > a) homeWin += p;
-          else if (h === a) draw += p;
-          else awayWin += p;
+    document.getElementById("gen-3d").addEventListener("click", () => {
+      const raw = document.getElementById("d3-perm-input").value.trim();
+      if (!/^\d{3}$/.test(raw)) return alert("ဂဏန်း ၃ လုံး ထည့်ပါ။");
+      const chars = raw.split("");
+      const set = new Set();
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+          for (let k = 0; k < 3; k++) {
+            if (i !== j && j !== k && i !== k) set.add(chars[i] + chars[j] + chars[k]);
+          }
         }
       }
-      const sum = homeWin + draw + awayWin || 1;
-      const rows = [
-        { label: homeName, pct: (homeWin / sum) * 100, color: "#22c55e" },
-        { label: "Draw", pct: (draw / sum) * 100, color: "#f59e0b" },
-        { label: awayName, pct: (awayWin / sum) * 100, color: "#38bdf8" }
-      ];
-
-      document.getElementById("probBars").innerHTML = rows.map((r) => `
-        <div class="bar-row">
-          <span>${r.label}</span>
-          <div class="track"><div class="fill" style="width:${r.pct.toFixed(1)}%;background:${r.color};"></div></div>
-          <strong>${r.pct.toFixed(1)}%</strong>
-        </div>
-      `).join("");
-    }
-
-    document.getElementById("calcMatch").addEventListener("click", calcMatch);
-    calcMatch();
-
-    // Checklist persistence
-    document.querySelectorAll("#checklist input[type='checkbox']").forEach((cb) => {
-      const k = "fb_chk_" + cb.dataset.key;
-      cb.checked = localStorage.getItem(k) === "1";
-      cb.addEventListener("change", () => localStorage.setItem(k, cb.checked ? "1" : "0"));
+      document.getElementById("d3-perms").innerHTML = [...set].map((p) => `<span class="pill">${p}</span>`).join("");
     });
+
+    document.getElementById("add-fb").addEventListener("click", () => {
+      const match = document.getElementById("fb-match").value.trim();
+      const angle = document.getElementById("fb-angle").value;
+      if (!match) return;
+      state.fb.unshift({ match, angle });
+      saveState();
+      renderAll();
+      document.getElementById("fb-match").value = "";
+    });
+
+    renderAll();
   </script>
 </body>
 </html>

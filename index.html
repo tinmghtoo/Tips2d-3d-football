@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2D/3D Tips &amp; Football Insights</title>
+  <title>2D/3D Lab &amp; Football Insights — HTML5</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --panel: #131b33;
-      --panel-2: #192444;
-      --text: #eef2ff;
-      --muted: #9fb0d9;
+      --bg: #070b16;
+      --surface: #0f172a;
+      --surface-2: #16213e;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #22c55e;
-      --border: rgba(255, 255, 255, 0.1);
+      --warn: #f59e0b;
+      --border: rgba(148, 163, 184, 0.18);
     }
 
     * { box-sizing: border-box; }
@@ -21,368 +22,500 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
+      background: radial-gradient(circle at top, #101b38 0%, var(--bg) 58%);
       color: var(--text);
       line-height: 1.6;
     }
 
-    header {
-      max-width: 1040px;
+    .wrap {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 32px 20px 18px;
+      padding: 24px 18px 64px;
+    }
+
+    header {
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 22px;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.6rem;
-      letter-spacing: 0.2px;
-    }
+    header h1 { margin: 0; font-size: 1.55rem; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
 
-    .brand p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .tabs {
+    .nav {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      background: var(--panel);
+      background: var(--surface);
       padding: 6px;
       border-radius: 12px;
       border: 1px solid var(--border);
     }
 
-    .tab-btn {
+    .nav button {
+      border: none;
       background: transparent;
       color: var(--muted);
-      border: none;
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
-    .tab-btn.active {
+    .nav button.active {
       background: var(--accent);
-      color: #04101c;
+      color: #061220;
     }
 
-    main {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 12px 20px 56px;
-    }
+    .view { display: none; }
+    .view.active { display: block; }
 
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.16);
-    }
-
-    .grid {
+    .layout {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; }
     }
 
     .card {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
+    }
+
+    .card h2, .card h3 { margin: 0 0 10px; font-size: 1.1rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    canvas {
+      width: 100%;
+      height: 340px;
+      display: block;
+      background: #050913;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    label {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .tag {
-      align-self: flex-start;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-    }
-
-    .tag.green {
-      background: rgba(34, 197, 94, 0.15);
-      color: var(--accent-2);
-    }
-
-    .card h2 {
-      margin: 0;
-      font-size: 1.1rem;
-    }
-
-    .card p {
-      margin: 0;
+      gap: 5px;
+      font-size: 0.85rem;
       color: var(--muted);
-      font-size: 0.94rem;
     }
 
-    .notice {
-      margin-top: 22px;
-      background: var(--panel-2);
-      border-left: 4px solid var(--accent-2);
-      padding: 14px 16px;
-      border-radius: 10px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .match-form {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-      background: var(--panel);
-      padding: 16px;
-      border-radius: 14px;
+    input[type="range"], input[type="number"], input[type="text"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-    }
-
-    input, select, button.action {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
+      background: var(--surface-2);
       color: var(--text);
-      font-size: 0.92rem;
     }
 
-    button.action {
-      background: var(--accent-2);
-      color: #052010;
-      font-weight: 700;
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button.btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    button.btn.primary {
+      background: var(--accent-2);
+      color: #062111;
       border: none;
     }
 
-    .checklist {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    /* CSS 3D Scene */
+    .stage-3d {
+      height: 340px;
       display: grid;
-      gap: 10px;
+      place-items: center;
+      background: radial-gradient(circle, #18284e 0%, #050913 75%);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      perspective: 900px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
     }
 
+    .stage-3d:active { cursor: grabbing; }
+
+    .cube {
+      width: 140px;
+      height: 140px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-24deg) rotateY(34deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(56, 189, 248, 0.22);
+      backdrop-filter: blur(2px);
+    }
+
+    .cube.wire .face {
+      background: rgba(15, 23, 42, 0.15);
+      border: 2px dashed var(--accent);
+    }
+
+    .front  { transform: translateZ(70px); }
+    .back   { transform: rotateY(180deg) translateZ(70px); }
+    .right  { transform: rotateY(90deg) translateZ(70px); }
+    .left   { transform: rotateY(-90deg) translateZ(70px); }
+    .top    { transform: rotateX(90deg) translateZ(70px); }
+    .bottom { transform: rotateX(-90deg) translateZ(70px); }
+
+    /* Football Bars */
+    .bars { display: grid; gap: 10px; margin-top: 14px; }
+    .bar-row { display: grid; grid-template-columns: 92px 1fr 56px; gap: 10px; align-items: center; font-size: 0.9rem; }
+    .track { height: 12px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    .tips-list { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+    .tips-list li { margin-bottom: 6px; }
+
+    .checklist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
     .checklist li {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
       display: flex;
       gap: 10px;
       align-items: center;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border-left: 4px solid var(--warn);
+      color: #fde68a;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>2D/3D Tips &amp; Football Hub</h1>
-      <p>HTML5 single-file template — GitHub Pages ready</p>
-    </div>
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="graphics" role="tab">2D/3D Tips</button>
-      <button class="tab-btn" data-tab="football" role="tab">ဘောလုံးပွဲ Tips</button>
-    </nav>
-  </header>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>2D / 3D &amp; Football Lab</h1>
+        <p>Single-file HTML5 showcase for GitHub Pages</p>
+      </div>
+      <nav class="nav">
+        <button class="active" data-view="v2d">2D Canvas</button>
+        <button data-view="v3d">3D Cube</button>
+        <button data-view="vfb">Football Model</button>
+      </nav>
+    </header>
 
-  <main>
-    <!-- 2D/3D Tips Section -->
-    <section id="graphics" class="panel active">
-      <div class="toolbar">
-        <div class="filters" id="graphic-filters">
-          <button class="chip active" data-filter="all">All</button>
-          <button class="chip" data-filter="2d">2D</button>
-          <button class="chip" data-filter="3d">3D</button>
-          <button class="chip" data-filter="web">HTML5 / WebGL</button>
+    <!-- 2D VIEW -->
+    <section id="v2d" class="view active">
+      <div class="layout">
+        <div class="card">
+          <h2>2D Physics &amp; DPR Canvas Demo</h2>
+          <canvas id="canvas2d"></canvas>
+          <div class="controls">
+            <label>Gravity <input id="gravity" type="range" min="0.1" max="1.2" step="0.05" value="0.45" /></label>
+            <label>Bounce (Restitution) <input id="bounce" type="range" min="0.4" max="0.98" step="0.02" value="0.82" /></label>
+            <label>Ball Count <input id="ballCount" type="range" min="1" max="12" step="1" value="5" /></label>
+          </div>
+          <div class="row-actions">
+            <button class="btn primary" id="toggleTrail">Trail: ON</button>
+            <button class="btn" id="reset2d">Reset Balls</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>2D Tips (Canvas &amp; Art)</h3>
+          <ul class="tips-list">
+            <li><strong>HiDPI / Retina:</strong> <code>devicePixelRatio</code> နဲ့ canvas size ကို ညှိမှ line/text တွေ မဝါးပါ။</li>
+            <li><strong>Delta / Frame Budget:</strong> <code>requestAnimationFrame</code> ထဲမှာ heavy object allocation ကို ရှောင်ပါ။</li>
+            <li><strong>Silhouette First:</strong> 2D sprite/UI ကို solid fill နဲ့ ကြည့်ပြီး ပုံသဏ္ဍာန် ရှင်းမရှင်း စစ်ပါ။</li>
+          </ul>
         </div>
       </div>
-      <div class="grid" id="graphic-grid"></div>
     </section>
 
-    <!-- Football Tips Section -->
-    <section id="football" class="panel">
-      <div class="match-form">
-        <input id="home-team" type="text" placeholder="Home team (ဥပမာ- Arsenal)" />
-        <input id="away-team" type="text" placeholder="Away team (ဥပမာ- Chelsea)" />
-        <select id="match-context">
-          <option value="balanced">ပွဲအခြေအနေ: မျှတနေတယ်</option>
-          <option value="congestion">ပွဲဆက်များနေတဲ့ ကာလ</option>
-          <option value="derby">Derby / High-stakes match</option>
-        </select>
-        <button class="action" id="generate-note">Pre-match Note ထုတ်မယ်</button>
+    <!-- 3D VIEW -->
+    <section id="v3d" class="view">
+      <div class="layout">
+        <div class="card">
+          <h2>Interactive CSS 3D Cube</h2>
+          <div class="stage-3d" id="stage3d">
+            <div class="cube" id="cube3d">
+              <div class="face front">FRONT</div>
+              <div class="face back">BACK</div>
+              <div class="face right">RIGHT</div>
+              <div class="face left">LEFT</div>
+              <div class="face top">TOP</div>
+              <div class="face bottom">BOTTOM</div>
+            </div>
+          </div>
+          <div class="controls">
+            <label>Perspective (px) <input id="persp" type="range" min="400" max="1600" step="50" value="900" /></label>
+            <label>Auto Rotate <input id="autoRot" type="range" min="0" max="2.5" step="0.1" value="0.6" /></label>
+          </div>
+          <div class="row-actions">
+            <button class="btn primary" id="toggleWire">Wireframe Mode</button>
+            <button class="btn" id="reset3d">Reset Angle</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>3D Tips (Modeling &amp; Web)</h3>
+          <ul class="tips-list">
+            <li><strong>Scale &amp; Pivot:</strong> Export မလုပ်ခင် transform/scale freeze လုပ်ပြီး pivot point မှန်မမှန် စစ်ပါ။</li>
+            <li><strong>Lighting Contrast:</strong> Key light ကို ရှင်းအောင်ထားပြီး fill light ကို နှိမ့်ထားမှ depth ပိုထွက်ပါတယ်။</li>
+            <li><strong>Performance:</strong> Web မှာ polycount နဲ့ texture resolution ကို target device နဲ့ ကိုက်အောင် ထိန်းပါ။</li>
+          </ul>
+        </div>
       </div>
-
-      <div class="grid" id="football-grid"></div>
-
-      <div class="notice" id="custom-note">
-        <strong>Note:</strong> အပေါ်မှာ အသင်းနာမည်ထည့်ပြီး ပွဲမတိုင်ခင် စစ်ဆေးရမယ့် focus point တွေ ထုတ်ကြည့်နိုင်ပါတယ်။
-      </div>
-
-      <h2 style="margin: 26px 0 12px; font-size: 1.15rem;">Matchday Checklist</h2>
-      <ul class="checklist">
-        <li><input type="checkbox" /> Starting XI နဲ့ ဒဏ်ရာ/ပွဲပယ်စာရင်း ထွက်ပြီးပြီလား</li>
-        <li><input type="checkbox" /> နောက်ဆုံး ၅ ပွဲ form က home/away ခွဲကြည့်ပြီးပြီလား</li>
-        <li><input type="checkbox" /> ရာသီဥတုနဲ့ ကွင်းအခြေအနေ (high press / counter) သက်ရောက်မှု</li>
-        <li><input type="checkbox" /> ကိုယ့် budget/risk limit ထက် မကျော်အောင် ထိန်းပြီးပြီလား</li>
-      </ul>
     </section>
-  </main>
+
+    <!-- FOOTBALL VIEW -->
+    <section id="vfb" class="view">
+      <div class="layout">
+        <div class="card">
+          <h2>Pre-Match Estimator (Poisson-style)</h2>
+          <div class="controls">
+            <label>Home Team <input id="homeName" type="text" value="Home FC" /></label>
+            <label>Away Team <input id="awayName" type="text" value="Away United" /></label>
+            <label>Home Attack xG <input id="homeXg" type="number" step="0.1" min="0.2" max="4.5" value="1.7" /></label>
+            <label>Away Attack xG <input id="awayXg" type="number" step="0.1" min="0.2" max="4.5" value="1.2" /></label>
+            <label>Fixture Fatigue
+              <select id="fatigue">
+                <option value="0">Normal (Rested)</option>
+                <option value="0.12">Home congested (-12%)</option>
+                <option value="-0.12">Away congested (-12%)</option>
+              </select>
+            </label>
+          </div>
+          <div class="row-actions">
+            <button class="btn primary" id="calcMatch">Calculate Estimate</button>
+          </div>
+
+          <div class="bars" id="probBars"></div>
+
+          <div class="disclaimer">
+            <strong>Disclaimer:</strong> ဒီ model က လေ့လာမှုနဲ့ ခန့်မှန်းချက် နှိုင်းယှဉ်ရန်သာ ဖြစ်သည်။ Live odds၊ injuries၊ tactics နဲ့ 100% မကိုက်ညီနိုင်ပါ။
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Football Tips &amp; Checklist</h3>
+          <ul class="checklist" id="checklist">
+            <li><input type="checkbox" data-key="xi" /> Starting XI &amp; injury news verified</li>
+            <li><input type="checkbox" data-key="homeaway" /> Home/Away xG split checked</li>
+            <li><input type="checkbox" data-key="setpiece" /> Set-piece / press matchup reviewed</li>
+            <li><input type="checkbox" data-key="bankroll" /> Personal risk cap respected</li>
+          </ul>
+          <ul class="tips-list" style="margin-top:14px;">
+            <li><strong>Sample size:</strong> 3–4 ပွဲ streak ထက် season-long shot quality ကို ပိုယုံပါ။</li>
+            <li><strong>Red cards / early goals:</strong> Game state ပြောင်းရင် pre-match model ချက်ချင်း invalidate ဖြစ်နိုင်ပါတယ်။</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <script>
-    const graphicTips = [
-      {
-        cat: "2d",
-        label: "2D",
-        title: "Value & Silhouette အရင်ညှိပါ",
-        body: "အရောင်မထည့်ခင် grayscale (black & white) နဲ့ silhouette ကြည်လင်နေရင် 2D art နဲ့ UI icon တွေ ပိုထင်ရှားပါတယ်။"
-      },
-      {
-        cat: "2d",
-        label: "2D",
-        title: "Canvas DPR Scaling",
-        body: "HTML5 Canvas မှာ Retina/HiDPI screen တွေ blur မဖြစ်အောင် devicePixelRatio နဲ့ width/height ကို ညှိပေးပါ။"
-      },
-      {
-        cat: "3d",
-        label: "3D",
-        title: "Clean Topology & Quads",
-        body: "Animation လုပ်မယ့် 3D model တွေမှာ edge flow ကောင်းဖို့ quad-based topology ကို ဦးစားပေးပါ။"
-      },
-      {
-        cat: "3d",
-        label: "3D",
-        title: "Lighting Hierarchy",
-        body: "Key light တစ်ခုတည်းနဲ့ shape ထွက်အောင် အရင်ညှိပြီးမှ rim/fill light နဲ့ bounce light ထပ်ထည့်ပါ။"
-      },
-      {
-        cat: "web",
-        label: "HTML5 / WebGL",
-        title: "Texture Compression & Reuse",
-        body: "3D web scene တွေမှာ draw call လျှော့ဖို့ material/texture တွေကို share လုပ်ပြီး resolution ကို လိုအပ်သလောက်ပဲ သုံးပါ။"
-      },
-      {
-        cat: "web",
-        label: "HTML5 / WebGL",
-        title: "CSS 3D Transforms GPU Hint",
-        body: "transform နဲ့ opacity ကို အဓိက animate လုပ်ပြီး layout thrashing မဖြစ်အောင် ထိန်းပါ။"
-      }
-    ];
-
-    const footballTips = [
-      {
-        title: "Home vs Away Form ခွဲခြားပါ",
-        body: "Overall table position ထက် အိမ်ကွင်း/အဝေးကွင်း xG၊ shots conceded နဲ့ goal conversion ကို ခွဲကြည့်ပါ။"
-      },
-      {
-        title: "Key Injuries & Rotation",
-        body: "DM (holding mid) ဒါမှမဟုတ် CB အဓိက ကစားသမား မပါရင် team shape နဲ့ set-piece defense ပြောင်းတတ်ပါတယ်။"
-      },
-      {
-        title: "Motivation & Schedule",
-        body: "Midweek European/cup ပွဲကြား ညှပ်နေတဲ့ အသင်းတွေက second half မှာ intensity ကျတတ်ပါတယ်။"
-      },
-      {
-        title: "Risk Management",
-        body: "သတင်းအချက်အလက်အတွက်သာ ဖြစ်ပြီး အာမခံချက်ရှိတဲ့ pick ဆိုတာ မရှိပါ။ Chase loss မလုပ်ပါနဲ့။"
-      }
-    ];
-
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
+    // Navigation tabs
+    document.querySelectorAll(".nav button").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
         btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
+        document.getElementById(btn.dataset.view).classList.add("active");
       });
     });
 
-    // Render 2D/3D tips
-    const graphicGrid = document.getElementById("graphic-grid");
-    function renderGraphics(filter = "all") {
-      const items = filter === "all" ? graphicTips : graphicTips.filter((t) => t.cat === filter);
-      graphicGrid.innerHTML = items.map((t) => `
-        <article class="card">
-          <span class="tag">${t.label}</span>
-          <h2>${t.title}</h2>
-          <p>${t.body}</p>
-        </article>
+    // --- 2D CANVAS ---
+    const canvas = document.getElementById("canvas2d");
+    const ctx = canvas.getContext("2d");
+    let trail = true;
+    let balls = [];
+    let cssW = 600, cssH = 340;
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cssW = Math.max(260, rect.width);
+      cssH = rect.height || 340;
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createBalls() {
+      const count = Number(document.getElementById("ballCount").value);
+      balls = Array.from({ length: count }, (_, i) => ({
+        x: 50 + ((i * 73) % Math.max(120, cssW - 100)),
+        y: 40 + (i * 19) % 120,
+        vx: (i % 2 === 0 ? 1 : -1) * (2.2 + (i % 3)),
+        vy: 1.5,
+        r: 10 + (i % 3) * 4,
+        hue: (i * 47) % 360
+      }));
+    }
+
+    resizeCanvas();
+    createBalls();
+    window.addEventListener("resize", () => { resizeCanvas(); });
+
+    document.getElementById("ballCount").addEventListener("input", createBalls);
+    document.getElementById("reset2d").addEventListener("click", createBalls);
+    document.getElementById("toggleTrail").addEventListener("click", (e) => {
+      trail = !trail;
+      e.target.textContent = `Trail: ${trail ? "ON" : "OFF"}`;
+    });
+
+    function step2d() {
+      const g = Number(document.getElementById("gravity").value);
+      const bounce = Number(document.getElementById("bounce").value);
+
+      if (trail) {
+        ctx.fillStyle = "rgba(5, 9, 19, 0.22)";
+        ctx.fillRect(0, 0, cssW, cssH);
+      } else {
+        ctx.clearRect(0, 0, cssW, cssH);
+      }
+
+      for (const b of balls) {
+        b.vy += g;
+        b.x += b.vx;
+        b.y += b.vy;
+
+        if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx) * bounce; }
+        if (b.x + b.r > cssW) { b.x = cssW - b.r; b.vx = -Math.abs(b.vx) * bounce; }
+        if (b.y + b.r > cssH) { b.y = cssH - b.r; b.vy = -Math.abs(b.vy) * bounce; }
+        if (b.y - b.r < 0) { b.y = b.r; b.vy = Math.abs(b.vy) * bounce; }
+
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsl(${b.hue}, 85%, 60%)`;
+        ctx.fill();
+      }
+      requestAnimationFrame(step2d);
+    }
+    requestAnimationFrame(step2d);
+
+    // --- 3D CUBE ---
+    const stage3d = document.getElementById("stage3d");
+    const cube3d = document.getElementById("cube3d");
+    let rotX = -24, rotY = 34, dragging = false, lastX = 0, lastY = 0;
+
+    stage3d.addEventListener("pointerdown", (e) => {
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      rotY += (e.clientX - lastX) * 0.6;
+      rotX -= (e.clientY - lastY) * 0.6;
+      lastX = e.clientX; lastY = e.clientY;
+    });
+
+    document.getElementById("persp").addEventListener("input", (e) => {
+      stage3d.style.perspective = `${e.target.value}px`;
+    });
+    document.getElementById("toggleWire").addEventListener("click", () => {
+      cube3d.classList.toggle("wire");
+    });
+    document.getElementById("reset3d").addEventListener("click", () => {
+      rotX = -24; rotY = 34;
+    });
+
+    function step3d() {
+      const auto = Number(document.getElementById("autoRot").value);
+      if (!dragging) rotY += auto;
+      cube3d.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      requestAnimationFrame(step3d);
+    }
+    requestAnimationFrame(step3d);
+
+    // --- FOOTBALL POISSON MODEL ---
+    function factorial(n) {
+      let r = 1;
+      for (let i = 2; i <= n; i++) r *= i;
+      return r;
+    }
+    function poisson(k, lambda) {
+      return (Math.pow(lambda, k) * Math.exp(-lambda)) / factorial(k);
+    }
+
+    function calcMatch() {
+      const homeName = document.getElementById("homeName").value.trim() || "Home FC";
+      const awayName = document.getElementById("awayName").value.trim() || "Away United";
+      const fatigue = Number(document.getElementById("fatigue").value);
+
+      const lamH = Math.max(0.15, Number(document.getElementById("homeXg").value) * (1 - Math.max(0, fatigue)));
+      const lamA = Math.max(0.15, Number(document.getElementById("awayXg").value) * (1 - Math.max(0, -fatigue)));
+
+      let homeWin = 0, draw = 0, awayWin = 0;
+      for (let h = 0; h <= 6; h++) {
+        for (let a = 0; a <= 6; a++) {
+          const p = poisson(h, lamH) * poisson(a, lamA);
+          if (h > a) homeWin += p;
+          else if (h === a) draw += p;
+          else awayWin += p;
+        }
+      }
+      const sum = homeWin + draw + awayWin || 1;
+      const rows = [
+        { label: homeName, pct: (homeWin / sum) * 100, color: "#22c55e" },
+        { label: "Draw", pct: (draw / sum) * 100, color: "#f59e0b" },
+        { label: awayName, pct: (awayWin / sum) * 100, color: "#38bdf8" }
+      ];
+
+      document.getElementById("probBars").innerHTML = rows.map((r) => `
+        <div class="bar-row">
+          <span>${r.label}</span>
+          <div class="track"><div class="fill" style="width:${r.pct.toFixed(1)}%;background:${r.color};"></div></div>
+          <strong>${r.pct.toFixed(1)}%</strong>
+        </div>
       `).join("");
     }
 
-    document.querySelectorAll("#graphic-filters .chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#graphic-filters .chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        renderGraphics(chip.dataset.filter);
-      });
+    document.getElementById("calcMatch").addEventListener("click", calcMatch);
+    calcMatch();
+
+    // Checklist persistence
+    document.querySelectorAll("#checklist input[type='checkbox']").forEach((cb) => {
+      const k = "fb_chk_" + cb.dataset.key;
+      cb.checked = localStorage.getItem(k) === "1";
+      cb.addEventListener("change", () => localStorage.setItem(k, cb.checked ? "1" : "0"));
     });
-
-    // Render Football tips
-    const footballGrid = document.getElementById("football-grid");
-    footballGrid.innerHTML = footballTips.map((t) => `
-      <article class="card">
-        <span class="tag green">Football</span>
-        <h2>${t.title}</h2>
-        <p>${t.body}</p>
-      </article>
-    `).join("");
-
-    // Custom pre-match note
-    document.getElementById("generate-note").addEventListener("click", () => {
-      const home = document.getElementById("home-team").value.trim() || "Home Team";
-      const away = document.getElementById("away-team").value.trim() || "Away Team";
-      const ctx = document.getElementById("match-context").value;
-      const advice = {
-        balanced: "တိုက်စစ်/ခံစစ် transition နဲ့ set-piece efficiency ကို အဓိက စောင့်ကြည့်ပါ။",
-        congestion: "Squad depth နဲ့ 60–75 မိနစ်နောက်ပိုင်း substitution quality က အဆုံးအဖြတ် ဖြစ်နိုင်ပါတယ်။",
-        derby: "Card/discipline နဲ့ early tempo ကြောင့် ပုံမှန် form ထက် ပိုခန့်မှန်းရခက်နိုင်ပါတယ်။"
-      }[ctx];
-
-      document.getElementById("custom-note").innerHTML =
-        `<strong>${home} vs ${away}:</strong> ${advice} <em>(Educational/informational note only.)</em>`;
-    });
-
-    renderGraphics();
   </script>
 </body>
 </html>

@@ -14,119 +14,281 @@
       --muted: #475569;
       --border: #CBD5E1;
       --green: #10B981;
+      --chip: #EFF6FF;
     }
+
     * { box-sizing: border-box; }
-    body {
+
+    html, body {
       margin: 0;
+      padding: 0;
       font-family: system-ui, -apple-system, "Pyidaungsu", "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
+      -webkit-text-size-adjust: 100%;
     }
+
     header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       background: var(--navy);
       color: #fff;
-      padding: 12px 18px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
     }
-    header h1 { margin: 0; font-size: 1.05rem; }
-    .hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+      line-height: 1.3;
+    }
+
+    .hdr-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     button, input, select {
       font-family: inherit;
       font-size: 0.9rem;
-      border-radius: 6px;
+      border-radius: 8px;
     }
+
     .btn {
       border: none;
-      padding: 7px 12px;
+      padding: 7px 11px;
+      min-height: 36px;
       font-weight: 600;
       cursor: pointer;
       color: #fff;
       background: var(--navy-2);
+      white-space: nowrap;
     }
+
     .btn.green { background: var(--green); }
-    .btn.gray { background: #64748B; }
-    .wrap { max-width: 1200px; margin: 10px auto 48px; padding: 0 10px; }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .btn.gray { background: rgba(255, 255, 255, 0.18); }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 10px 44px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
     .tab {
       background: #E2E8F0;
       color: var(--text);
       border: none;
-      padding: 8px 14px;
+      padding: 10px 8px;
+      min-height: 42px;
       font-weight: 700;
+      font-size: clamp(0.78rem, 3vw, 0.92rem);
       cursor: pointer;
+      text-align: center;
     }
-    .tab.active { background: var(--navy); color: #fff; }
+
+    .tab.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
     .panel { display: none; }
     .panel.active { display: block; }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 12px;
       padding: 12px;
       margin-bottom: 10px;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 10px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 10px; }
-    .kpi { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
-    .kpi .t { font-size: 0.8rem; color: var(--muted); }
-    .kpi .v { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    input, select { border: 1px solid var(--border); padding: 6px 9px; background: #fff; color: var(--text); }
-    .table-wrap { max-height: 440px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th { position: sticky; top: 0; background: var(--navy); color: #fff; padding: 7px 8px; text-align: center; }
-    td { padding: 6px 8px; border-bottom: 1px solid #E2E8F0; text-align: center; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 860px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .kpis { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .kpi .t { font-size: 0.78rem; color: var(--muted); }
+    .kpi .v {
+      font-size: clamp(0.95rem, 3.8vw, 1.15rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .controls.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .controls.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .check-label input { width: 18px; height: 18px; min-height: 18px; margin: 0; }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .chip {
+      background: var(--chip);
+      color: var(--navy);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      max-height: 62vh;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.78rem, 2.8vw, 0.88rem);
+      min-width: 520px;
+    }
+
+    table.compact { min-width: 320px; }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--navy);
+      color: #fff;
+      padding: 8px 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 7px 6px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: center;
+    }
+
     td.left, th.left { text-align: left; }
-    .status { font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
-    .fixture { border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-top: 8px; background: #F8FAFC; }
+
+    .num-badge {
+      display: inline-block;
+      min-width: 32px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 800;
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>MYANMAR 2D (၁၂:၀၀ &amp; ၁၆:၃၀) မှတ်တမ်းနှင့် ခွဲခြမ်းစိတ်ဖြာမှု</h1>
+    <h1>MYANMAR 2D (၁၂:၀၀ &amp; ၁၆:၃၀) မှတ်တမ်း</h1>
     <div class="hdr-actions">
       <button class="btn green" id="btnExportJson">JSON Export</button>
-      <button class="btn gray" id="btnReloadJson">JSON ပြန်ဖတ်မယ်</button>
+      <button class="btn gray" id="btnReloadJson">ပြန်ဖတ်မယ်</button>
     </div>
   </header>
 
   <div class="wrap">
-    <div class="tabs">
+    <div class="tabs" role="tablist">
       <button class="tab active" data-tab="t1">၁။ နေ့စဉ်မှတ်တမ်း</button>
       <button class="tab" data-tab="t2">၂။ 00-99 အကြိမ်ရေ</button>
       <button class="tab" data-tab="t3">၃။ ခြုံငုံသုံးသပ်ချက်</button>
-      <button class="tab" data-tab="t4">၄။ ဘောလုံးပွဲ (ဒီနေ့/လာမဲ့)</button>
     </div>
 
-    <!-- TAB 1 -->
+    <!-- TAB 1: VIEW-ONLY DAILY RECORDS -->
     <section id="t1" class="panel active">
       <div class="card">
-        <div class="row">
-          <label>ရက်စွဲ <input id="inDate" type="date" /></label>
-          <label>မနက် (၁၂:၀၀) <input id="in12" type="text" maxlength="2" placeholder="00-99" style="width:72px;" /></label>
-          <label>ညနေ (၁၆:၃၀) <input id="in16" type="text" maxlength="2" placeholder="00-99" style="width:72px;" /></label>
-          <label style="flex:1;min-width:160px;">မှတ်ချက် <input id="inNote" type="text" style="width:100%;" /></label>
-          <button class="btn" id="btnSave">သိမ်းဆည်း</button>
+        <input id="searchBox" type="text" placeholder="ရက်စွဲ / နေ့ / ဂဏန်း / မှတ်ချက် ရှာရန်..." />
+        <div class="meta-row">
+          <span id="loadStatus">Data: Loading myanmar_2d_records.json...</span>
+          <strong id="totalDays" class="chip">မှတ်တမ်း: 0 ရက်</strong>
         </div>
-        <div class="status" id="preview">ကြိုတင်ကြည့်ရှုမှု: ၁၂:၀၀ -&gt; - | ၁၆:၃၀ -&gt; -</div>
-        <div class="status" id="loadStatus">Data: Loading myanmar_2d_records.json...</div>
       </div>
 
-      <div class="card">
-        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-          <input id="searchBox" type="text" placeholder="ရက်စွဲ / နေ့ / ဂဏန်း ရှာရန်..." style="width:240px;" />
-          <strong id="totalDays">မှတ်တမ်း: 0 ရက်</strong>
-        </div>
+      <div class="card" style="padding:0;overflow:hidden;">
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>ရက်စွဲ</th><th>နေ့</th><th>၁၂:၀၀</th><th>၁၂:၀၀ အမျိုးအစား</th>
-                <th>၁၆:၃၀</th><th>၁၆:၃၀ အမျိုးအစား</th><th class="left">မှတ်ချက်</th>
+                <th>ရက်စွဲ</th>
+                <th>နေ့</th>
+                <th>၁၂:၀၀</th>
+                <th>၁၂:၀၀ အမျိုးအစား</th>
+                <th>၁၆:၃၀</th>
+                <th>၁၆:၃၀ အမျိုးအစား</th>
+                <th class="left">မှတ်ချက်</th>
               </tr>
             </thead>
             <tbody id="recBody"></tbody>
@@ -135,18 +297,20 @@
       </div>
     </section>
 
-    <!-- TAB 2 -->
+    <!-- TAB 2: 00-99 FREQUENCY -->
     <section id="t2" class="panel">
       <div class="card">
-        <div class="row">
-          <select id="freqMode">
-            <option value="အားလုံး">အားလုံး</option>
+        <div class="controls cols-4">
+          <select id="freqMode" aria-label="ကာလခွဲခြမ်း">
+            <option value="အားလုံး">ကာလ: အားလုံး</option>
             <option value="နှစ်အလိုက်">နှစ်အလိုက်</option>
             <option value="လအလိုက်">လအလိုက်</option>
             <option value="အပတ်အလိုက်">အပတ်အလိုက်</option>
           </select>
-          <select id="freqPeriod"><option value="အားလုံး">အားလုံး</option></select>
-          <select id="catFilter">
+          <select id="freqPeriod" aria-label="ကာလရွေးရန်">
+            <option value="အားလုံး">အားလုံး</option>
+          </select>
+          <select id="catFilter" aria-label="အမျိုးအစား">
             <option value="အားလုံး">အမျိုးအစား: အားလုံး</option>
             <option value="အပူး">အပူး</option>
             <option value="ညီကို">ညီကို</option>
@@ -154,23 +318,34 @@
             <option value="နက္ခတ်">နက္ခတ်</option>
             <option value="ရိုးရိုး">ရိုးရိုး</option>
           </select>
-          <label><input id="onlyPos" type="checkbox" /> ထွက်ပြီးသားသာ (&gt;0)</label>
+          <label class="check-label">
+            <input id="onlyPos" type="checkbox" />
+            <span>ထွက်ပြီးသားသာ (&gt;0)</span>
+          </label>
         </div>
       </div>
 
       <div class="grid-2">
-        <div class="card">
+        <div class="card" style="padding:0;overflow:hidden;">
           <div class="table-wrap">
-            <table>
-              <thead><tr><th>2D</th><th>အမျိုးအစား</th><th>ဘရိတ်</th><th>၁၂:၀၀</th><th>၁၆:၃၀</th><th>စုစုပေါင်း</th><th>%</th></tr></thead>
+            <table class="compact">
+              <thead>
+                <tr>
+                  <th>2D</th><th>အမျိုး</th><th>ဘရိတ်</th><th>၁၂:၀၀</th><th>၁၆:၃၀</th><th>စုစု</th><th>%</th>
+                </tr>
+              </thead>
               <tbody id="freqBody"></tbody>
             </table>
           </div>
         </div>
-        <div class="card">
+        <div class="card" style="padding:0;overflow:hidden;">
           <div class="table-wrap">
             <table>
-              <thead><tr><th>ကာလ</th><th>အကြိမ်</th><th class="left">ထပ်ထွက်ဂဏန်း</th><th class="left">ထွက်ခဲ့သော 00-99</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>ကာလ</th><th>အကြိမ်</th><th class="left">ထပ်ထွက်ဂဏန်း</th><th class="left">ထွက်ခဲ့သော 00-99</th>
+                </tr>
+              </thead>
               <tbody id="periodFreqBody"></tbody>
             </table>
           </div>
@@ -178,16 +353,18 @@
       </div>
     </section>
 
-    <!-- TAB 3 -->
+    <!-- TAB 3: SUMMARY -->
     <section id="t3" class="panel">
       <div class="card">
-        <div class="row">
-          <select id="sumMode">
+        <div class="controls cols-2">
+          <select id="sumMode" aria-label="ခွဲခြမ်းပုံစံ">
             <option value="လအလိုက်">လအလိုက်</option>
             <option value="နှစ်အလိုက်">နှစ်အလိုက်</option>
             <option value="အပတ်အလိုက်">အပတ်အလိုက်</option>
           </select>
-          <select id="sumPeriod"><option value="အားလုံး">အားလုံး</option></select>
+          <select id="sumPeriod" aria-label="ကာလရွေးရန်">
+            <option value="အားလုံး">အားလုံး</option>
+          </select>
         </div>
       </div>
 
@@ -199,43 +376,34 @@
       </div>
 
       <div class="grid-2">
-        <div class="card">
+        <div class="card" style="padding:0;overflow:hidden;">
           <div class="table-wrap">
-            <table>
-              <thead><tr><th>ကာလ</th><th>ရက်</th><th>၁၂:၀၀</th><th>၁၆:၃၀</th><th>စုစုပေါင်း</th><th>အများဆုံး</th></tr></thead>
+            <table class="compact">
+              <thead>
+                <tr><th>ကာလ</th><th>ရက်</th><th>၁၂:၀၀</th><th>၁၆:၃၀</th><th>စုစု</th><th>အများဆုံး</th></tr>
+              </thead>
               <tbody id="sumPeriodBody"></tbody>
             </table>
           </div>
         </div>
         <div>
-          <div class="card">
-            <table>
-              <thead><tr><th>အမျိုးအစား</th><th>၁၂:၀၀</th><th>၁၆:၃၀</th><th>စုစုပေါင်း</th><th>%</th></tr></thead>
-              <tbody id="sumCatBody"></tbody>
-            </table>
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div class="table-wrap" style="max-height:240px;">
+              <table class="compact">
+                <thead><tr><th>အမျိုးအစား</th><th>၁၂:၀၀</th><th>၁၆:၃၀</th><th>စုစု</th><th>%</th></tr></thead>
+                <tbody id="sumCatBody"></tbody>
+              </table>
+            </div>
           </div>
-          <div class="card">
-            <table>
-              <thead><tr><th>ဂဏန်း</th><th>ထိပ်စီး</th><th>နောက်ပိတ်</th><th>ဘရိတ်</th></tr></thead>
-              <tbody id="sumDigitBody"></tbody>
-            </table>
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div class="table-wrap" style="max-height:280px;">
+              <table class="compact">
+                <thead><tr><th>ဂဏန်း</th><th>ထိပ်စီး</th><th>နောက်ပိတ်</th><th>ဘရိတ်</th></tr></thead>
+                <tbody id="sumDigitBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- TAB 4 -->
-    <section id="t4" class="panel">
-      <div class="card">
-        <div class="row">
-          <input id="fbDate" type="date" value="2026-12-18" />
-          <input id="fbHome" type="text" placeholder="Home Team" />
-          <input id="fbAway" type="text" placeholder="Away Team" />
-          <input id="fbHxg" type="number" step="0.1" value="1.8" style="width:80px;" />
-          <input id="fbAxg" type="number" step="0.1" value="1.1" style="width:80px;" />
-          <button class="btn green" id="btnAddFb">ထည့်မယ်</button>
-        </div>
-        <div id="fbList"></div>
       </div>
     </section>
   </div>
@@ -243,10 +411,8 @@
   <script>
     const BROTHER_SET = new Set(["01","12","23","34","45","56","67","78","89","90","10","21","32","43","54","65","76","87","98","09"]);
     const NAKHAT_SET = new Set(["07","70","18","81","24","42","35","53","69","96"]);
-    const MM_DAYS = ["တနင်္ဂနွေ","တနင်္လာ","အင်္ဂါ","ဗုဒ္ဓဟူး","ကြာသပတေး","သောကြာ","စနေ"];
     const CATS = ["အပူး","ညီကို","ပါဝါ","နက္ခတ်","ရိုးရိုး"];
-    const LS_KEY = "mm_2d_records_cache_v1";
-    const FB_KEY = "mm_fb_fixtures_v1";
+    const LS_KEY = "mm_2d_records_cache_v2";
 
     let records = [];
 
@@ -283,19 +449,18 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         records = await res.json();
         localStorage.setItem(LS_KEY, JSON.stringify(records));
-        document.getElementById("loadStatus").textContent = `Data: myanmar_2d_records.json (${records.length} ရက်)`;
+        document.getElementById("loadStatus").textContent = `JSON: ${records.length} ရက်`;
       } catch (e) {
         const cached = localStorage.getItem(LS_KEY);
         records = cached ? JSON.parse(cached) : [
           { date: "2026-12-03", day: "ကြာသပတေး", n12: "15", n16: "72", note: "" },
           { date: "2026-12-02", day: "ဗုဒ္ဓဟူး", n12: "92", n16: "48", note: "" }
         ];
-        document.getElementById("loadStatus").textContent = `Data: Fallback/Cache (${records.length} ရက်) — ${e.message}`;
+        document.getElementById("loadStatus").textContent = `Cache/Fallback: ${records.length} ရက်`;
       }
       renderAll();
     }
 
-    // Tabs
     document.querySelectorAll(".tab").forEach((b) => {
       b.addEventListener("click", () => {
         document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
@@ -303,29 +468,6 @@
         b.classList.add("active");
         document.getElementById(b.dataset.tab).classList.add("active");
       });
-    });
-
-    function updatePreview() {
-      const a12 = analyze2D(document.getElementById("in12").value).label;
-      const a16 = analyze2D(document.getElementById("in16").value).label;
-      document.getElementById("preview").textContent = `ကြိုတင်ကြည့်ရှုမှု: ၁၂:၀၀ -> ${a12} | ၁၆:၃၀ -> ${a16}`;
-    }
-    document.getElementById("in12").addEventListener("input", updatePreview);
-    document.getElementById("in16").addEventListener("input", updatePreview);
-
-    document.getElementById("btnSave").addEventListener("click", () => {
-      const date = document.getElementById("inDate").value;
-      if (!date) return;
-      const n12 = analyze2D(document.getElementById("in12").value).number;
-      const n16 = analyze2D(document.getElementById("in16").value).number;
-      const note = document.getElementById("inNote").value.trim();
-      const day = MM_DAYS[new Date(date + "T00:00:00").getDay()];
-      const idx = records.findIndex((r) => r.date === date);
-      const row = { date, day, n12, n16, note };
-      if (idx >= 0) records[idx] = row; else records.push(row);
-      records.sort((a, b) => b.date.localeCompare(a.date));
-      localStorage.setItem(LS_KEY, JSON.stringify(records));
-      renderAll();
     });
 
     function renderRecords() {
@@ -336,9 +478,12 @@
         const a12 = analyze2D(r.n12);
         const a16 = analyze2D(r.n16);
         return `<tr>
-          <td>${r.date}</td><td>${r.day || ""}</td>
-          <td><strong>${r.n12 || "-"}</strong></td><td>${a12.label}</td>
-          <td><strong>${r.n16 || "-"}</strong></td><td>${a16.label}</td>
+          <td>${r.date}</td>
+          <td>${r.day || ""}</td>
+          <td><span class="num-badge">${r.n12 || "-"}</span></td>
+          <td>${a12.label}</td>
+          <td><span class="num-badge">${r.n16 || "-"}</span></td>
+          <td>${a16.label}</td>
           <td class="left">${r.note || ""}</td>
         </tr>`;
       }).join("");
@@ -385,7 +530,7 @@
       }
       rows.sort((a, b) => b.tot - a.tot || a.k.localeCompare(b.k));
       document.getElementById("freqBody").innerHTML = rows.map((x) =>
-        `<tr><td><strong>${x.k}</strong></td><td>${x.info.category}</td><td>${x.info.break}ဘရိတ်</td><td>${x.c12}</td><td>${x.c16}</td><td><strong>${x.tot}</strong></td><td>${x.pct}%</td></tr>`
+        `<tr><td><strong>${x.k}</strong></td><td>${x.info.category}</td><td>${x.info.break}</td><td>${x.c12}</td><td>${x.c16}</td><td><strong>${x.tot}</strong></td><td>${x.pct}%</td></tr>`
       ).join("");
 
       const tMode = mode === "အားလုံး" ? "လအလိုက်" : mode;
@@ -449,34 +594,7 @@
       document.getElementById("kBrk").textContent = topBrk ? `${topBrk[0]}ဘရိတ် (${topBrk[1]})` : "-";
     }
 
-    // Football fixtures (local sample + add)
-    let fixtures = JSON.parse(localStorage.getItem(FB_KEY) || "null") || [
-      { date: "2026-12-18", home: "Arsenal", away: "Wolves", hXg: 2.0, aXg: 0.9 },
-      { date: "2026-12-19", home: "Man City", away: "Aston Villa", hXg: 1.9, aXg: 1.2 }
-    ];
-    function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r;}
-    function pois(k,l){return(Math.pow(l,k)*Math.exp(-l))/fact(k);}
-    function renderFb(){
-      document.getElementById("fbList").innerHTML = fixtures.map((m)=>{
-        let hw=0,d=0,aw=0;
-        for(let h=0;h<=6;h++)for(let a=0;a<=6;a++){const p=pois(h,m.hXg)*pois(a,m.aXg);if(h>a)hw+=p;else if(h===a)d+=p;else aw+=p;}
-        const s=hw+d+aw||1;
-        return `<div class="fixture"><strong>${m.date} · ${m.home} vs ${m.away}</strong><div>${m.home}: ${(hw/s*100).toFixed(1)}% | Draw: ${(d/s*100).toFixed(1)}% | ${m.away}: ${(aw/s*100).toFixed(1)}%</div></div>`;
-      }).join("");
-    }
-    document.getElementById("btnAddFb").addEventListener("click",()=>{
-      fixtures.unshift({
-        date: document.getElementById("fbDate").value || "2026-12-18",
-        home: document.getElementById("fbHome").value.trim() || "Home",
-        away: document.getElementById("fbAway").value.trim() || "Away",
-        hXg: Number(document.getElementById("fbHxg").value) || 1.3,
-        aXg: Number(document.getElementById("fbAxg").value) || 1.2
-      });
-      localStorage.setItem(FB_KEY, JSON.stringify(fixtures));
-      renderFb();
-    });
-
-    document.getElementById("btnExportJson").addEventListener("click",()=>{
+    document.getElementById("btnExportJson").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -484,12 +602,13 @@
       a.click();
     });
     document.getElementById("btnReloadJson").addEventListener("click", loadJsonFile);
-    ["searchBox","freqMode","freqPeriod","catFilter","onlyPos","sumMode","sumPeriod"].forEach((id)=>{
+
+    ["searchBox","freqMode","freqPeriod","catFilter","onlyPos","sumMode","sumPeriod"].forEach((id) => {
       const el = document.getElementById(id);
       el.addEventListener(el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input", renderAll);
     });
 
-    function renderAll(){ renderRecords(); renderFreq(); renderSummary(); renderFb(); }
+    function renderAll() { renderRecords(); renderFreq(); renderSummary(); }
     loadJsonFile();
   </script>
 </body>

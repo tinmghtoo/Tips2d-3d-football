@@ -13,7 +13,6 @@
       --text: #0F172A;
       --muted: #475569;
       --border: #CBD5E1;
-      --green: #10B981;
       --chip: #EFF6FF;
     }
 
@@ -34,7 +33,7 @@
       z-index: 20;
       background: var(--navy);
       color: #fff;
-      padding: 10px 14px;
+      padding: 12px 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -49,31 +48,11 @@
       line-height: 1.3;
     }
 
-    .hdr-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
     button, input, select {
       font-family: inherit;
       font-size: 0.9rem;
       border-radius: 8px;
     }
-
-    .btn {
-      border: none;
-      padding: 7px 11px;
-      min-height: 36px;
-      font-weight: 600;
-      cursor: pointer;
-      color: #fff;
-      background: var(--navy-2);
-      white-space: nowrap;
-    }
-
-    .btn.green { background: var(--green); }
-    .btn.gray { background: rgba(255, 255, 255, 0.18); }
 
     .wrap {
       max-width: 1200px;
@@ -190,7 +169,7 @@
       flex-wrap: wrap;
       gap: 6px;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       margin-top: 8px;
       font-size: 0.84rem;
       color: var(--muted);
@@ -199,7 +178,7 @@
     .chip {
       background: var(--chip);
       color: var(--navy);
-      padding: 3px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-weight: 600;
     }
@@ -254,10 +233,6 @@
 <body>
   <header>
     <h1>MYANMAR 2D (၁၂:၀၀ &amp; ၁၆:၃၀) မှတ်တမ်း</h1>
-    <div class="hdr-actions">
-      <button class="btn green" id="btnExportJson">JSON Export</button>
-      <button class="btn gray" id="btnReloadJson">ပြန်ဖတ်မယ်</button>
-    </div>
   </header>
 
   <div class="wrap">
@@ -272,7 +247,6 @@
       <div class="card">
         <input id="searchBox" type="text" placeholder="ရက်စွဲ / နေ့ / ဂဏန်း / မှတ်ချက် ရှာရန်..." />
         <div class="meta-row">
-          <span id="loadStatus">Data: Loading myanmar_2d_records.json...</span>
           <strong id="totalDays" class="chip">မှတ်တမ်း: 0 ရက်</strong>
         </div>
       </div>
@@ -449,14 +423,12 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         records = await res.json();
         localStorage.setItem(LS_KEY, JSON.stringify(records));
-        document.getElementById("loadStatus").textContent = `JSON: ${records.length} ရက်`;
       } catch (e) {
         const cached = localStorage.getItem(LS_KEY);
         records = cached ? JSON.parse(cached) : [
           { date: "2026-12-03", day: "ကြာသပတေး", n12: "15", n16: "72", note: "" },
           { date: "2026-12-02", day: "ဗုဒ္ဓဟူး", n12: "92", n16: "48", note: "" }
         ];
-        document.getElementById("loadStatus").textContent = `Cache/Fallback: ${records.length} ရက်`;
       }
       renderAll();
     }
@@ -593,15 +565,6 @@
       document.getElementById("kCat").textContent = catTot ? `${catTot[0]} (${catTot[1]})` : "-";
       document.getElementById("kBrk").textContent = topBrk ? `${topBrk[0]}ဘရိတ် (${topBrk[1]})` : "-";
     }
-
-    document.getElementById("btnExportJson").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "myanmar_2d_records.json";
-      a.click();
-    });
-    document.getElementById("btnReloadJson").addEventListener("click", loadJsonFile);
 
     ["searchBox","freqMode","freqPeriod","catFilter","onlyPos","sumMode","sumPeriod"].forEach((id) => {
       const el = document.getElementById(id);
